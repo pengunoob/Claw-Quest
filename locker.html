@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Claw Quest Skin Locker</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="skip-link" href="#wonPrizes">Skip to locker</a>
+        <div class="brand-lockup">
+          <div class="logo-mark" aria-hidden="true">
+            <span class="logo-claw"></span>
+          </div>
+          <div>
+            <p class="eyebrow">Arcade Task Manager</p>
+            <h1>Claw Quest</h1>
+          </div>
+        </div>
+
+        <nav class="site-nav" aria-label="Site">
+          <a class="nav-link" href="index.html">Game</a>
+          <a class="nav-link is-active" href="locker.html">Locker</a>
+          <a class="nav-link" href="shop.html">Shop</a>
+        </nav>
+
+        <div class="stats-strip locker-stats" aria-live="polite">
+          <div class="stat currency-stat">
+            <strong id="currencyCount">0</strong>
+            <span>Caps</span>
+          </div>
+          <div class="stat">
+            <strong id="prizeCount">0</strong>
+            <span>Skins</span>
+          </div>
+          <div class="stat">
+            <strong id="skinCount">0/0</strong>
+            <span>Owned</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="locker-layout single-page">
+        <section class="locker-panel" aria-labelledby="prizeShelfTitle">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Collection</p>
+              <h2 id="prizeShelfTitle">Skin Locker</h2>
+            </div>
+            <button class="secondary-button quiet" id="resetButton" type="button">Reset</button>
+          </div>
+          <ul class="won-prizes skin-grid" id="wonPrizes" aria-live="polite"></ul>
+          <p class="empty-state shelf-empty" id="shelfEmpty">Skin locker empty.</p>
+          <p class="machine-message locker-message" id="lockerMessage" aria-live="polite">Apply unlocked skins here.</p>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

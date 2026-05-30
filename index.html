@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Claw Quest Task Arcade</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="skip-link" href="#taskInput">Skip to tasks</a>
+        <div class="brand-lockup">
+          <div class="logo-mark" aria-hidden="true">
+            <span class="logo-claw"></span>
+          </div>
+          <div>
+            <p class="eyebrow">Arcade Task Manager</p>
+            <h1>Claw Quest</h1>
+          </div>
+        </div>
+
+        <nav class="site-nav" aria-label="Site">
+          <a class="nav-link is-active" href="index.html">Game</a>
+          <a class="nav-link" href="locker.html">Locker</a>
+          <a class="nav-link" href="shop.html">Shop</a>
+        </nav>
+
+        <div class="stats-strip" aria-live="polite">
+          <div class="stat">
+            <strong id="doneCount">0</strong>
+            <span>Cleared</span>
+          </div>
+          <div class="stat coin-stat">
+            <strong id="creditCount">0</strong>
+            <span>Plays</span>
+          </div>
+          <div class="stat currency-stat">
+            <strong id="currencyCount">0</strong>
+            <span>Caps</span>
+          </div>
+          <div class="stat">
+            <strong id="prizeCount">0</strong>
+            <span>Skins</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="game-layout">
+        <section class="task-panel" aria-labelledby="tasksTitle">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Queue</p>
+              <h2 id="tasksTitle">Mission Board</h2>
+            </div>
+            <button class="secondary-button" id="demoButton" type="button">Demo Set</button>
+          </div>
+
+          <form class="task-form" id="taskForm">
+            <label for="taskInput">New task</label>
+            <div class="input-row">
+              <input id="taskInput" name="taskInput" type="text" autocomplete="off" placeholder="Add a mission">
+              <button class="add-button" type="submit" aria-label="Add task">+</button>
+            </div>
+            <div class="timer-row">
+              <label for="taskMinutes">Time limit</label>
+              <div class="time-input">
+                <input id="taskMinutes" name="taskMinutes" type="number" min="1" max="720" step="1" inputmode="numeric" placeholder="Optional">
+                <span>min</span>
+              </div>
+            </div>
+            <div class="timer-row">
+              <label for="taskType">Task type</label>
+              <select id="taskType" name="taskType">
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly">Monthly</option>
+                <option value="longterm">Long term</option>
+              </select>
+            </div>
+          </form>
+
+          <div class="progress-card" aria-live="polite">
+            <div class="progress-label">
+              <span>Board progress</span>
+              <strong id="progressText">0%</strong>
+            </div>
+            <div class="progress-track">
+              <span id="progressFill"></span>
+            </div>
+          </div>
+
+          <ul class="task-list" id="taskList" aria-label="Current tasks"></ul>
+          <p class="empty-state" id="emptyState">Mission board empty.</p>
+        </section>
+
+        <section class="machine-section" aria-labelledby="machineTitle">
+          <div class="machine-shell">
+            <div class="machine-top">
+              <div class="bulb-row" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="marquee">
+                <p class="eyebrow" id="tokenStatus">No Token</p>
+                <h2 id="machineTitle">Prize Drop</h2>
+              </div>
+            </div>
+
+            <div class="machine-window" id="machineWindow">
+              <div class="glass-shine" aria-hidden="true"></div>
+              <div class="rail" aria-hidden="true"></div>
+              <div class="claw-rig" id="clawRig" aria-hidden="true">
+                <div class="cable"></div>
+                <div class="claw" id="claw">
+                  <span class="claw-joint"></span>
+                  <span class="claw-arm arm-left"></span>
+                  <span class="claw-arm arm-right"></span>
+                </div>
+              </div>
+              <div class="grabbed-prize" id="grabbedPrize" hidden></div>
+              <div class="prize-pit" id="prizePit" aria-hidden="true"></div>
+              <div class="drop-chute" id="dropChute" aria-hidden="true">
+                <span>WIN</span>
+              </div>
+            </div>
+
+            <div class="control-deck">
+              <button class="icon-button" id="moveLeft" type="button" title="Move left" aria-label="Move claw left">
+                <span aria-hidden="true">&#8592;</span>
+              </button>
+              <button class="drop-button" id="dropButton" type="button">Drop</button>
+              <button class="icon-button" id="moveRight" type="button" title="Move right" aria-label="Move claw right">
+                <span aria-hidden="true">&#8594;</span>
+              </button>
+            </div>
+
+            <p class="machine-message" id="machineMessage" aria-live="polite">Cabinet warming up.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
