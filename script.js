@@ -208,19 +208,62 @@ const skinSeeds = [
   ["Parade Street Background", "background", "legendary", "Confetti lanes and marquee flags drift subtly", "#ff3f9f", "#ffd447", "scroll"]
 ];
 
-const skinCatalog = skinSeeds.map(([name, type, rarity, effect, colorA, colorB, animation]) => ({
-  id: `${type}-${slugify(name)}`,
-  name,
-  type,
-  value: slugify(name),
-  category: typeLabels[type],
-  rarity,
-  effect,
-  animation: animation || null,
-  colors: [colorA, colorB],
-  price: rarityConfig[rarity].price,
-  repeatCaps: rarityConfig[rarity].repeatCaps
-}));
+const skinSignatureRules = [
+  [/royal|crown|jewel|decree|golden finale/, "royal"],
+  [/black hole|time warp|universe|celestial|starforge|galaxy|star|meteor|comet|moon|observatory|starship|space/, "space"],
+  [/dragon|ember|volcano|lava|fire|flame|firecracker|rocket|launch/, "fire"],
+  [/robot|clockwork|gear|reactor|circuit|terminal|lab|hologram|glitch|crt|scanline|pixel/, "tech"],
+  [/magnet|ufo|beam|portal|vortex|phantom|warp/, "gravity"],
+  [/rain|storm|snow|ice|snow cone|snow day|snow globe/, "weather"],
+  [/aquarium|undersea|seaweed|bubble|gumball|soda|jelly|foam|tube|bubbles/, "bubble"],
+  [/candy|cotton|gum|sour|sticker|confetti|pastel|plastic|toy|snack|cream|cherry|orange|lemon|lime/, "candy"],
+  [/coin|token|quarter|bronze|gold rush|jackpot|lucky|casino|ticket/, "prize"],
+  [/pinball|race|turbo|scoreboard|sports|bumper|raceway|racetrack/, "arcade-sport"],
+  [/comic|speech|burst/, "comic"],
+  [/train|laundromat|food truck|movie|theater|library|workshop|desk|bento|potion|spellbook|detective|radio/, "story"],
+  [/pirate|treasure|map|rope|castle|dungeon|quest|jungle|boardwalk|parade|carnival/, "adventure"],
+  [/crystal|prism|aurora|chrome|glitter|glow|laser|neon|blacklight|plasma|synthwave/, "light"],
+  [/cloud|haunted|dream|cozy/, "soft"]
+];
+
+const signatureMotions = {
+  "arcade-sport": "bounce",
+  adventure: "route",
+  bubble: "float",
+  candy: "pop",
+  comic: "pop",
+  fire: "flicker",
+  gravity: "beam",
+  light: "shimmer",
+  prize: "sparkle",
+  royal: "stamp",
+  soft: "drift",
+  space: "orbit",
+  story: "scroll",
+  tech: "scan",
+  weather: "rain"
+};
+
+const skinCatalog = skinSeeds.map(([name, type, rarity, effect, colorA, colorB, animation]) => {
+  const signature = getSkinSignature(name, type, effect, animation);
+  const motion = getSkinMotion(signature, animation, rarity);
+  return {
+    id: `${type}-${slugify(name)}`,
+    name,
+    type,
+    value: slugify(name),
+    category: typeLabels[type],
+    rarity,
+    effect,
+    animation: animation || null,
+    motion,
+    signature,
+    profile: getSkinProfile(name, type, rarity, signature),
+    colors: [colorA, colorB],
+    price: rarityConfig[rarity].price,
+    repeatCaps: rarityConfig[rarity].repeatCaps
+  };
+});
 
 const demoTasks = [
   "Clear the email pile",
@@ -941,13 +984,24 @@ function applyActiveSkins() {
     const skin = activeByType[type] || fullSkin;
     const value = active[type] || "classic";
     document.body.dataset[`${type}Skin`] = value;
-    document.body.dataset[`${type}Motion`] = skin?.animation || "none";
+    document.body.dataset[`${type}Motion`] = skin?.motion || "none";
+    document.body.dataset[`${type}Signature`] = skin?.signature || "none";
     if (skin) {
       document.body.style.setProperty(`--skin-${type}-a`, skin.colors[0]);
       document.body.style.setProperty(`--skin-${type}-b`, skin.colors[1]);
+      document.body.style.setProperty(`--skin-${type}-angle`, `${skin.profile.angle}deg`);
+      document.body.style.setProperty(`--skin-${type}-gap`, `${skin.profile.gap}px`);
+      document.body.style.setProperty(`--skin-${type}-size`, `${skin.profile.size}px`);
+      document.body.style.setProperty(`--skin-${type}-speed`, `${skin.profile.speed}ms`);
+      document.body.style.setProperty(`--skin-${type}-alpha`, skin.profile.alpha);
     } else {
       document.body.style.removeProperty(`--skin-${type}-a`);
       document.body.style.removeProperty(`--skin-${type}-b`);
+      document.body.style.removeProperty(`--skin-${type}-angle`);
+      document.body.style.removeProperty(`--skin-${type}-gap`);
+      document.body.style.removeProperty(`--skin-${type}-size`);
+      document.body.style.removeProperty(`--skin-${type}-speed`);
+      document.body.style.removeProperty(`--skin-${type}-alpha`);
     }
   }
 
@@ -1123,18 +1177,27 @@ function createSkinCard(skin, mode) {
   const rarity = rarityConfig[skin.rarity];
   const item = document.createElement("li");
   item.className = `won-prize skin-card rarity-${skin.rarity}${active ? " is-active" : ""}`;
+  item.dataset.signature = skin.signature;
+  item.dataset.motion = skin.motion || "none";
 
   const swatch = document.createElement("div");
   swatch.className = "skin-swatch";
+  swatch.dataset.signature = skin.signature;
+  swatch.dataset.motion = skin.motion || "none";
   swatch.style.setProperty("--swatch-a", skin.colors?.[0] ?? "#ff3f9f");
   swatch.style.setProperty("--swatch-b", skin.colors?.[1] ?? "#24c6dc");
+  swatch.style.setProperty("--swatch-angle", `${skin.profile.angle}deg`);
+  swatch.style.setProperty("--swatch-gap", `${skin.profile.gap}px`);
+  swatch.style.setProperty("--swatch-size", `${skin.profile.size}px`);
+  swatch.style.setProperty("--swatch-speed", `${skin.profile.speed}ms`);
+  swatch.style.setProperty("--swatch-alpha", skin.profile.alpha);
 
   const label = document.createElement("div");
   label.className = "skin-copy";
   const name = document.createElement("strong");
   name.textContent = skin.name;
   const meta = document.createElement("span");
-  meta.textContent = `${skin.category} / ${rarity.label}`;
+  meta.textContent = `${skin.category} / ${rarity.label} / ${formatSignatureLabel(skin.signature)}`;
   const effect = document.createElement("small");
   effect.textContent = skin.effect;
   label.append(name, meta, effect);
@@ -1336,6 +1399,37 @@ function hashString(value) {
     hash = Math.imul(hash, 16777619);
   }
   return hash >>> 0;
+}
+
+function getSkinSignature(name, type, effect, animation) {
+  const text = `${name} ${type} ${effect} ${animation || ""}`.toLowerCase();
+  const matched = skinSignatureRules.find(([pattern]) => pattern.test(text));
+  return matched ? matched[1] : `${type}-arcade`;
+}
+
+function getSkinMotion(signature, animation, rarity) {
+  if (animation) return animation;
+  if (rarity === "common") return "none";
+  return signatureMotions[signature] || (rarity === "rare" ? "pulse" : "sparkle");
+}
+
+function getSkinProfile(name, type, rarity, signature) {
+  const seed = hashString(`${name}|${type}|${rarity}|${signature}`);
+  const rarityBoost = { common: 0.18, rare: 0.24, epic: 0.32, legendary: 0.42 }[rarity] || 0.2;
+  return {
+    angle: seed % 180,
+    gap: 8 + (seed % 17),
+    size: 18 + (seed % 26),
+    speed: 900 + (seed % 4200),
+    alpha: Math.min(0.62, rarityBoost + (seed % 9) / 100)
+  };
+}
+
+function formatSignatureLabel(signature) {
+  return signature
+    .split("-")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
 }
 
 function slugify(value) {

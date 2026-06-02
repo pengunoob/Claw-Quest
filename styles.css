@@ -609,8 +609,26 @@ h2 {
 }
 
 .machine-shell {
+  position: relative;
   overflow: hidden;
   background: linear-gradient(180deg, #ff3f9f 0 12%, #ffe96f 12% 22%, #fff8f0 22% 100%);
+}
+
+.machine-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.machine-top,
+.machine-window,
+.control-deck,
+.machine-message {
+  position: relative;
+  z-index: 1;
 }
 
 .machine-top {
@@ -1089,7 +1107,12 @@ h2 {
 .won-prize .skin-swatch {
   --swatch-a: var(--pink);
   --swatch-b: var(--cyan);
+  --swatch-angle: 135deg;
+  --swatch-gap: 14px;
+  --swatch-size: 28px;
+  --swatch-alpha: 0.28;
   position: relative;
+  overflow: hidden;
   width: 44px;
   height: 44px;
   border: 3px solid var(--line);
@@ -1098,6 +1121,114 @@ h2 {
     linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0 18%, transparent 18%),
     linear-gradient(135deg, var(--swatch-a) 0 50%, var(--swatch-b) 50% 100%);
   box-shadow: inset 0 -5px 0 rgba(33, 19, 63, 0.12);
+}
+
+.skin-swatch::before,
+.skin-swatch::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  pointer-events: none;
+}
+
+.skin-swatch::before {
+  opacity: var(--swatch-alpha);
+  background: repeating-linear-gradient(var(--swatch-angle), var(--line) 0 3px, transparent 3px var(--swatch-gap));
+}
+
+.skin-swatch::after {
+  inset: 11px;
+  border: 3px solid rgba(255, 255, 255, 0.88);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(33, 19, 63, 0.16);
+}
+
+.skin-swatch[data-signature="candy"]::before {
+  background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.86) 0 5px, transparent 5px 10px);
+}
+
+.skin-swatch[data-signature="bubble"]::before {
+  background:
+    radial-gradient(circle at 24% 24%, rgba(255, 255, 255, 0.9) 0 5px, transparent 6px),
+    radial-gradient(circle at 68% 62%, rgba(255, 255, 255, 0.68) 0 7px, transparent 8px);
+}
+
+.skin-swatch[data-signature="prize"]::before {
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.82) 0 5px, transparent 6px),
+    repeating-linear-gradient(90deg, rgba(33, 19, 63, 0.32) 0 3px, transparent 3px 10px);
+  background-size: 18px 18px, auto;
+}
+
+.skin-swatch[data-signature="light"]::before {
+  background: conic-gradient(from var(--swatch-angle), rgba(255, 255, 255, 0.95), transparent, rgba(255, 255, 255, 0.86), transparent, rgba(255, 255, 255, 0.95));
+  animation: gearSpin var(--swatch-speed, 1800ms) linear infinite;
+}
+
+.skin-swatch[data-signature="space"]::before {
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.96) 0 2px, transparent 3px),
+    radial-gradient(circle, rgba(255, 212, 71, 0.8) 0 2px, transparent 3px);
+  background-position: 0 0, 13px 14px;
+  background-size: 18px 18px, 24px 24px;
+}
+
+.skin-swatch[data-signature="tech"]::before {
+  background:
+    linear-gradient(90deg, rgba(33, 19, 63, 0.36) 2px, transparent 2px),
+    linear-gradient(180deg, rgba(33, 19, 63, 0.36) 2px, transparent 2px);
+  background-size: 11px 11px;
+}
+
+.skin-swatch[data-signature="gravity"]::before {
+  background: repeating-radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.86) 0 3px, transparent 3px 9px);
+  animation: orbitSpin var(--swatch-speed, 2400ms) linear infinite;
+}
+
+.skin-swatch[data-signature="fire"]::before {
+  background: radial-gradient(circle at 50% 100%, rgba(255, 255, 255, 0.86), transparent 18%), repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.5) 0 4px, transparent 4px 11px);
+}
+
+.skin-swatch[data-signature="weather"]::before {
+  background: repeating-linear-gradient(108deg, transparent 0 7px, rgba(255, 255, 255, 0.78) 7px 10px, transparent 10px 16px);
+  animation: effectFall var(--swatch-speed, 1800ms) linear infinite;
+}
+
+.skin-swatch[data-signature="arcade-sport"]::before {
+  background:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.86) 25%, transparent 25% 75%, rgba(255, 255, 255, 0.86) 75%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.86) 25%, transparent 25% 75%, rgba(255, 255, 255, 0.86) 75%);
+  background-position: 0 0, 8px 8px;
+  background-size: 16px 16px;
+}
+
+.skin-swatch[data-signature="story"]::before {
+  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0 3px, transparent 3px 8px);
+}
+
+.skin-swatch[data-signature="adventure"]::before {
+  background:
+    radial-gradient(circle, rgba(33, 19, 63, 0.54) 0 2px, transparent 3px),
+    repeating-linear-gradient(35deg, transparent 0 11px, rgba(255, 255, 255, 0.62) 11px 14px, transparent 14px 22px);
+  background-size: 15px 15px, auto;
+}
+
+.skin-swatch[data-signature="royal"]::before {
+  background:
+    radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.96) 0 5px, transparent 6px),
+    conic-gradient(from 45deg, transparent, rgba(255, 255, 255, 0.86), transparent, rgba(255, 255, 255, 0.86), transparent);
+}
+
+.skin-swatch[data-signature="soft"]::before {
+  background:
+    radial-gradient(circle at 28% 62%, rgba(255, 255, 255, 0.86) 0 9px, transparent 10px),
+    radial-gradient(circle at 64% 42%, rgba(255, 255, 255, 0.62) 0 11px, transparent 12px);
+}
+
+.skin-swatch[data-signature="comic"]::before {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.92) 0 6px, transparent 7px),
+    repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.62) 0 9deg, transparent 9deg 18deg);
 }
 
 .skin-copy {
@@ -1709,6 +1840,239 @@ body[data-showcase-motion="sparkle"] .machine-window::after {
   background-position: 18px 24px, 62px 84px;
   background-size: 94px 94px, 128px 128px;
   animation: prismShift 1800ms linear infinite;
+}
+
+body:not([data-cabinet-signature="none"]) .machine-shell::before {
+  opacity: var(--skin-cabinet-alpha, 0.28);
+  background: repeating-linear-gradient(var(--skin-cabinet-angle, 45deg), rgba(255, 255, 255, 0.78) 0 4px, transparent 4px var(--skin-cabinet-gap, 16px));
+}
+
+body[data-cabinet-signature="tech"] .machine-shell::before {
+  background:
+    linear-gradient(90deg, rgba(33, 19, 63, 0.32) 2px, transparent 2px),
+    linear-gradient(180deg, rgba(33, 19, 63, 0.32) 2px, transparent 2px);
+  background-size: var(--skin-cabinet-size, 24px) var(--skin-cabinet-size, 24px);
+  animation: scanSweep var(--skin-cabinet-speed, 2600ms) linear infinite;
+}
+
+body[data-cabinet-signature="story"] .machine-shell::before {
+  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0 5px, transparent 5px 15px);
+}
+
+body[data-cabinet-signature="adventure"] .machine-shell::before {
+  background:
+    radial-gradient(circle, rgba(33, 19, 63, 0.42) 0 2px, transparent 3px),
+    repeating-linear-gradient(35deg, transparent 0 16px, rgba(255, 255, 255, 0.58) 16px 20px, transparent 20px 34px);
+  background-size: 24px 24px, auto;
+}
+
+body[data-cabinet-signature="space"] .machine-shell::before {
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.95) 0 2px, transparent 3px),
+    radial-gradient(circle, rgba(255, 212, 71, 0.72) 0 2px, transparent 3px);
+  background-position: 0 0, 24px 18px;
+  background-size: 34px 34px, 48px 48px;
+  animation: auroraDrift var(--skin-cabinet-speed, 6000ms) ease-in-out infinite alternate;
+}
+
+body[data-cabinet-signature="fire"] .machine-shell::before {
+  background: radial-gradient(circle at 50% 100%, rgba(255, 255, 255, 0.85), transparent 22%), repeating-linear-gradient(120deg, rgba(255, 255, 255, 0.58) 0 5px, transparent 5px 17px);
+  animation: bulbGlow 900ms ease-in-out infinite alternate;
+}
+
+body[data-cabinet-signature="bubble"] .machine-shell::before,
+body[data-cabinet-signature="candy"] .machine-shell::before {
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.78) 0 12px, transparent 13px),
+    radial-gradient(circle at 72% 65%, rgba(255, 255, 255, 0.54) 0 18px, transparent 19px),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.42) 0 8px, transparent 8px 18px);
+  animation: clawBob var(--skin-cabinet-speed, 2400ms) ease-in-out infinite alternate;
+}
+
+body[data-cabinet-signature="arcade-sport"] .machine-shell::before {
+  background:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.68) 25%, transparent 25% 75%, rgba(255, 255, 255, 0.68) 75%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.68) 25%, transparent 25% 75%, rgba(255, 255, 255, 0.68) 75%);
+  background-position: 0 0, 14px 14px;
+  background-size: 28px 28px;
+}
+
+body[data-border-signature="adventure"] .topbar,
+body[data-border-signature="adventure"] .task-panel,
+body[data-border-signature="adventure"] .machine-shell,
+body[data-border-signature="adventure"] .locker-panel,
+body[data-border-signature="prize"] .topbar,
+body[data-border-signature="prize"] .task-panel,
+body[data-border-signature="prize"] .machine-shell,
+body[data-border-signature="prize"] .locker-panel {
+  border-style: dashed;
+}
+
+body[data-border-signature="tech"] .topbar,
+body[data-border-signature="tech"] .task-panel,
+body[data-border-signature="tech"] .machine-shell,
+body[data-border-signature="tech"] .locker-panel {
+  outline: 3px solid color-mix(in srgb, var(--skin-border-b, #32df82) 44%, transparent);
+  outline-offset: -10px;
+}
+
+body[data-border-signature="royal"] .topbar,
+body[data-border-signature="royal"] .task-panel,
+body[data-border-signature="royal"] .machine-shell,
+body[data-border-signature="royal"] .locker-panel {
+  box-shadow: 0 16px 0 color-mix(in srgb, var(--skin-border-a, #ffd447) 30%, transparent), 0 0 24px color-mix(in srgb, var(--skin-border-b, #ff8b35) 42%, transparent);
+}
+
+body[data-background-signature="space"]::after,
+body[data-background-signature="weather"]::after,
+body[data-background-signature="adventure"]::after,
+body[data-background-signature="soft"]::after,
+body[data-background-signature="tech"]::after,
+body[data-background-signature="bubble"]::after {
+  opacity: var(--skin-background-alpha, 0.28);
+}
+
+body:not([data-background-signature="none"])::after {
+  opacity: var(--skin-background-alpha, 0.24);
+  background: repeating-linear-gradient(var(--skin-background-angle, 45deg), rgba(255, 255, 255, 0.34) 0 5px, transparent 5px var(--skin-background-gap, 22px));
+}
+
+body[data-background-signature="space"]::after {
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.88) 0 2px, transparent 3px),
+    radial-gradient(circle, rgba(255, 212, 71, 0.64) 0 2px, transparent 3px);
+  background-position: 0 0, 34px 28px;
+  background-size: 72px 72px, 96px 96px;
+  animation: auroraDrift var(--skin-background-speed, 7600ms) ease-in-out infinite alternate;
+}
+
+body[data-background-signature="weather"]::after {
+  background: repeating-linear-gradient(108deg, transparent 0 18px, rgba(255, 255, 255, 0.54) 18px 21px, transparent 21px 44px);
+  animation: effectFall var(--skin-background-speed, 2400ms) linear infinite;
+}
+
+body[data-background-signature="adventure"]::after {
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--skin-background-b, #ffd447) 42%, transparent) 0 2px, transparent 3px),
+    repeating-linear-gradient(35deg, transparent 0 24px, rgba(255, 255, 255, 0.34) 24px 27px, transparent 27px 48px);
+  background-size: 32px 32px, auto;
+}
+
+body[data-background-signature="tech"]::after {
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.22) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+  background-size: var(--skin-background-size, 34px) var(--skin-background-size, 34px);
+  animation: scanSweep var(--skin-background-speed, 3200ms) linear infinite;
+}
+
+body[data-background-signature="bubble"]::after,
+body[data-background-signature="soft"]::after {
+  background:
+    radial-gradient(circle at 24% 34%, rgba(255, 255, 255, 0.48) 0 22px, transparent 23px),
+    radial-gradient(circle at 76% 62%, rgba(255, 255, 255, 0.34) 0 34px, transparent 35px);
+  background-size: 220px 220px, 280px 280px;
+  animation: auroraDrift var(--skin-background-speed, 6200ms) ease-in-out infinite alternate;
+}
+
+body[data-showcase-signature="bubble"] .machine-window::after,
+body[data-showcase-signature="weather"] .machine-window::after,
+body[data-showcase-signature="gravity"] .machine-window::after,
+body[data-showcase-signature="space"] .machine-window::after,
+body[data-showcase-signature="fire"] .machine-window::after,
+body[data-showcase-signature="story"] .machine-window::after,
+body[data-showcase-signature="tech"] .machine-window::after {
+  opacity: 0.68;
+}
+
+body[data-showcase-signature="bubble"] .machine-window::after {
+  background:
+    radial-gradient(circle at 20% 34%, rgba(255, 255, 255, 0.82) 0 12px, transparent 13px),
+    radial-gradient(circle at 70% 72%, rgba(255, 255, 255, 0.58) 0 18px, transparent 19px);
+  animation: clawBob var(--skin-showcase-speed, 2200ms) ease-in-out infinite alternate;
+}
+
+body[data-showcase-signature="gravity"] .machine-window::after,
+body[data-showcase-signature="space"] .machine-window::after {
+  background: repeating-radial-gradient(circle at 50% 58%, transparent 0 28px, color-mix(in srgb, var(--skin-showcase-a, #24c6dc) 28%, transparent) 29px 32px, transparent 33px 52px);
+  animation: orbitSpin var(--skin-showcase-speed, 5200ms) linear infinite;
+}
+
+body[data-showcase-signature="fire"] .machine-window::after {
+  background: radial-gradient(circle at 50% 100%, color-mix(in srgb, var(--skin-showcase-b, #ff8b35) 46%, transparent), transparent 42%);
+  animation: bulbGlow var(--skin-showcase-speed, 1100ms) ease-in-out infinite alternate;
+}
+
+body[data-showcase-signature="story"] .machine-window::after {
+  background: repeating-linear-gradient(90deg, transparent 0 38px, rgba(255, 255, 255, 0.34) 38px 42px, transparent 42px 76px);
+}
+
+body[data-claw-signature="tech"] .claw-joint::before,
+body[data-claw-signature="clockwork"] .claw-joint::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 3px dashed rgba(33, 19, 63, 0.72);
+  border-radius: 50%;
+  animation: gearSpin var(--skin-claw-speed, 1200ms) linear infinite;
+}
+
+body[data-claw-signature="fire"] .claw-arm {
+  box-shadow: 0 0 14px color-mix(in srgb, var(--skin-claw-a, #ff4f63) 54%, transparent);
+}
+
+body[data-claw-signature="gravity"] .claw-rig::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(var(--cable-height) + 62px);
+  width: 104px;
+  height: 244px;
+  pointer-events: none;
+  background: repeating-radial-gradient(circle at 50% 0, color-mix(in srgb, var(--skin-claw-a, #24c6dc) 30%, transparent) 0 8px, transparent 8px 20px);
+  clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%);
+  transform: translateX(-50%);
+  animation: beamPulse var(--skin-claw-speed, 1000ms) ease-in-out infinite alternate;
+}
+
+body[data-claw-signature="story"] .cable,
+body[data-claw-signature="adventure"] .cable {
+  width: 12px;
+  background: repeating-linear-gradient(180deg, #ffffff 0 4px, var(--skin-claw-a, #b87333) 4px 10px);
+}
+
+body[data-text-signature="tech"] h1,
+body[data-text-signature="arcade-sport"] h1,
+body[data-text-signature="comic"] h1 {
+  background: linear-gradient(90deg, var(--skin-text-a, #ff3f9f), var(--skin-text-b, #ffd447), #ffffff, var(--skin-text-a, #ff3f9f));
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: prismShift var(--skin-text-speed, 1800ms) linear infinite;
+}
+
+body[data-text-signature="story"] .task-meta,
+body[data-text-signature="adventure"] .task-meta {
+  border-style: dashed;
+}
+
+body[data-text-signature="royal"] .task-item.is-done .task-title::after,
+body[data-text-signature="comic"] .task-item.is-done .task-title::after {
+  content: "CLEAR";
+  display: inline-grid;
+  place-items: center;
+  min-height: 22px;
+  margin-left: 8px;
+  padding: 2px 6px;
+  border: 2px solid var(--skin-text-b, var(--red));
+  border-radius: 4px;
+  color: var(--skin-text-b, var(--red));
+  font-size: 0.68rem;
+  font-weight: 950;
+  letter-spacing: 0;
+  text-decoration: none;
+  transform: rotate(-4deg);
 }
 
 body[data-claw-motion="blink"] .claw-joint,
