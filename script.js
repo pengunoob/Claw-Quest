@@ -244,9 +244,166 @@ const signatureMotions = {
   weather: "rain"
 };
 
+const customSkinEffectRules = [
+  [/black hole/, "black-hole"],
+  [/time warp|phantom|warp/, "time-echo"],
+  [/jackpot universe|celestial|galaxy|starship|meteor|comet|moon|observatory|space/, "star-orbit"],
+  [/ufo|beam/, "tractor-beam"],
+  [/magnet/, "magnet-field"],
+  [/portal|vortex/, "portal-ring"],
+  [/clockwork|gear/, "clockwork-gears"],
+  [/robot/, "robot-blink"],
+  [/circuit|terminal|crt|scanline|hologram|reactor|lab/, "crt-scan"],
+  [/glitch|pixel storm/, "glitch-split"],
+  [/pinball|bumper/, "pinball-bumpers"],
+  [/race|raceway|racetrack|turbo|scoreboard|sports/, "speed-lines"],
+  [/coin|token|quarter|gold rush|jackpot|lucky|casino/, "coin-cascade"],
+  [/ticket/, "ticket-flutter"],
+  [/storm|lightning/, "lightning-pop"],
+  [/rain/, "rain-streaks"],
+  [/snow|ice|snow cone|snow day|snow globe/, "snow-swirl"],
+  [/aquarium|undersea|seaweed|bubble|tube|jelly/, "bubble-rise"],
+  [/volcano|lava|dragon|ember|fire|flame|firecracker/, "ember-burst"],
+  [/rocket|launch/, "rocket-exhaust"],
+  [/pirate|treasure|map/, "map-route"],
+  [/castle|dungeon|quest|rope|jungle|boardwalk|parade|carnival/, "adventure-route"],
+  [/movie|theater|stage|spotlight/, "spotlight-sweep"],
+  [/train|station|flip-board/, "flip-board"],
+  [/potion|spellbook|royal|decree|crown|jewel/, "magic-runes"],
+  [/comic|speech|burst/, "comic-burst"],
+  [/detective|case|file/, "case-stamp"],
+  [/radio|broadcast/, "radio-waves"],
+  [/library|book/, "page-flip"],
+  [/food truck|bento|workshop|desk|laundromat/, "story-props"],
+  [/neon|laser|prism|aurora|plasma|chrome|crystal|glitter|blacklight|synthwave/, "light-sweep"],
+  [/cloud|haunted|dream/, "ghost-float"]
+];
+
+const fallbackCustomEffects = {
+  claw: {
+    "arcade-sport": "claw-juke",
+    adventure: "hook-swing",
+    bubble: "bubble-rise",
+    candy: "candy-pop",
+    fire: "ember-burst",
+    gravity: "tractor-beam",
+    light: "light-sweep",
+    prize: "coin-cascade",
+    royal: "magic-runes",
+    soft: "ghost-float",
+    space: "star-orbit",
+    story: "hook-swing",
+    tech: "clockwork-gears",
+    weather: "lightning-pop"
+  },
+  border: {
+    "arcade-sport": "speed-lines",
+    adventure: "map-route",
+    bubble: "bubble-rise",
+    candy: "ticket-flutter",
+    fire: "ember-burst",
+    gravity: "portal-ring",
+    light: "light-sweep",
+    prize: "ticket-flutter",
+    royal: "magic-runes",
+    soft: "ghost-float",
+    space: "star-orbit",
+    story: "page-flip",
+    tech: "crt-scan",
+    weather: "snow-swirl"
+  },
+  cabinet: {
+    "arcade-sport": "pinball-bumpers",
+    adventure: "adventure-route",
+    bubble: "bubble-rise",
+    candy: "candy-pop",
+    fire: "rocket-exhaust",
+    gravity: "portal-ring",
+    light: "light-sweep",
+    prize: "coin-cascade",
+    royal: "magic-runes",
+    soft: "ghost-float",
+    space: "star-orbit",
+    story: "flip-board",
+    tech: "crt-scan",
+    weather: "lightning-pop"
+  },
+  color: {
+    "arcade-sport": "speed-lines",
+    adventure: "adventure-route",
+    bubble: "bubble-rise",
+    candy: "candy-pop",
+    fire: "ember-burst",
+    gravity: "portal-ring",
+    light: "light-sweep",
+    prize: "coin-cascade",
+    royal: "magic-runes",
+    soft: "ghost-float",
+    space: "star-orbit",
+    story: "page-flip",
+    tech: "glitch-split",
+    weather: "rain-streaks"
+  },
+  background: {
+    "arcade-sport": "speed-lines",
+    adventure: "map-route",
+    bubble: "bubble-rise",
+    candy: "ticket-flutter",
+    fire: "ember-burst",
+    gravity: "portal-ring",
+    light: "light-sweep",
+    prize: "coin-cascade",
+    royal: "magic-runes",
+    soft: "ghost-float",
+    space: "star-orbit",
+    story: "story-props",
+    tech: "crt-scan",
+    weather: "rain-streaks"
+  },
+  showcase: {
+    "arcade-sport": "pinball-bumpers",
+    adventure: "adventure-route",
+    bubble: "bubble-rise",
+    candy: "candy-pop",
+    fire: "ember-burst",
+    gravity: "magnet-field",
+    light: "light-sweep",
+    prize: "coin-cascade",
+    royal: "magic-runes",
+    soft: "ghost-float",
+    space: "black-hole",
+    story: "story-props",
+    tech: "crt-scan",
+    weather: "snow-swirl"
+  },
+  text: {
+    "arcade-sport": "speed-lines",
+    adventure: "case-stamp",
+    bubble: "bubble-rise",
+    candy: "comic-burst",
+    comic: "comic-burst",
+    fire: "ember-burst",
+    gravity: "portal-ring",
+    light: "light-sweep",
+    prize: "coin-cascade",
+    royal: "case-stamp",
+    soft: "ghost-float",
+    space: "star-orbit",
+    story: "page-flip",
+    tech: "crt-scan",
+    weather: "snow-swirl"
+  },
+  full: {
+    light: "gold-finale",
+    prize: "gold-finale",
+    royal: "gold-finale"
+  }
+};
+
 const skinCatalog = skinSeeds.map(([name, type, rarity, effect, colorA, colorB, animation]) => {
   const signature = getSkinSignature(name, type, effect, animation);
   const motion = getSkinMotion(signature, animation, rarity);
+  const customEffect = getCustomSkinEffect(name, type, rarity, signature, effect, animation);
   return {
     id: `${type}-${slugify(name)}`,
     name,
@@ -258,6 +415,7 @@ const skinCatalog = skinSeeds.map(([name, type, rarity, effect, colorA, colorB, 
     animation: animation || null,
     motion,
     signature,
+    customEffect,
     profile: getSkinProfile(name, type, rarity, signature),
     colors: [colorA, colorB],
     price: rarityConfig[rarity].price,
@@ -986,6 +1144,7 @@ function applyActiveSkins() {
     document.body.dataset[`${type}Skin`] = value;
     document.body.dataset[`${type}Motion`] = skin?.motion || "none";
     document.body.dataset[`${type}Signature`] = skin?.signature || "none";
+    document.body.dataset[`${type}Custom`] = skin?.customEffect || "none";
     if (skin) {
       document.body.style.setProperty(`--skin-${type}-a`, skin.colors[0]);
       document.body.style.setProperty(`--skin-${type}-b`, skin.colors[1]);
@@ -1009,6 +1168,52 @@ function applyActiveSkins() {
   document.body.dataset.borderTheme = active.border;
   document.body.dataset.cabinetTheme = active.cabinet;
   document.body.dataset.colorTheme = active.color;
+  renderActiveSkinEffects(Object.values(activeByType).filter(Boolean));
+}
+
+function renderActiveSkinEffects(skins) {
+  document.querySelector(".active-skin-effects")?.remove();
+  const activeEffects = [...new Map(
+    skins
+      .filter((skin) => skin.customEffect)
+      .map((skin) => [skin.id, skin])
+  ).values()].slice(0, 6);
+  if (!activeEffects.length) return;
+
+  const layer = document.createElement("div");
+  layer.className = "active-skin-effects";
+  layer.setAttribute("aria-hidden", "true");
+  activeEffects.forEach((skin, index) => {
+    layer.append(createActiveSkinEffectNode(skin, index));
+  });
+  document.body.append(layer);
+}
+
+function createActiveSkinEffectNode(skin, order) {
+  const node = document.createElement("div");
+  const random = seededRandom(hashString(`${skin.id}|${skin.customEffect}|active`));
+  node.className = `skin-effect skin-effect--${skin.customEffect}`;
+  node.dataset.slot = skin.type;
+  node.dataset.rarity = skin.rarity;
+  node.style.setProperty("--effect-a", skin.colors[0]);
+  node.style.setProperty("--effect-b", skin.colors[1]);
+  node.style.setProperty("--effect-speed", `${Math.max(760, skin.profile.speed - order * 120)}ms`);
+  node.style.setProperty("--effect-angle", `${skin.profile.angle}deg`);
+  node.style.setProperty("--effect-size", `${skin.profile.size}px`);
+  node.style.setProperty("--effect-alpha", skin.profile.alpha);
+
+  const pieceCount = skin.rarity === "legendary" ? 16 : skin.rarity === "epic" ? 12 : 8;
+  for (let index = 0; index < pieceCount; index += 1) {
+    const piece = document.createElement("span");
+    piece.style.setProperty("--i", index);
+    piece.style.setProperty("--x", `${Math.round(random() * 100)}%`);
+    piece.style.setProperty("--y", `${Math.round(random() * 100)}%`);
+    piece.style.setProperty("--scale", (0.62 + random() * 1.15).toFixed(2));
+    piece.style.setProperty("--delay", `${Math.round(random() * -3200)}ms`);
+    piece.style.setProperty("--spin", `${Math.round(random() * 360)}deg`);
+    node.append(piece);
+  }
+  return node;
 }
 
 function renderStats() {
@@ -1179,11 +1384,13 @@ function createSkinCard(skin, mode) {
   item.className = `won-prize skin-card rarity-${skin.rarity}${active ? " is-active" : ""}`;
   item.dataset.signature = skin.signature;
   item.dataset.motion = skin.motion || "none";
+  item.dataset.custom = skin.customEffect || "none";
 
   const swatch = document.createElement("div");
   swatch.className = "skin-swatch";
   swatch.dataset.signature = skin.signature;
   swatch.dataset.motion = skin.motion || "none";
+  swatch.dataset.custom = skin.customEffect || "none";
   swatch.style.setProperty("--swatch-a", skin.colors?.[0] ?? "#ff3f9f");
   swatch.style.setProperty("--swatch-b", skin.colors?.[1] ?? "#24c6dc");
   swatch.style.setProperty("--swatch-angle", `${skin.profile.angle}deg`);
@@ -1197,7 +1404,8 @@ function createSkinCard(skin, mode) {
   const name = document.createElement("strong");
   name.textContent = skin.name;
   const meta = document.createElement("span");
-  meta.textContent = `${skin.category} / ${rarity.label} / ${formatSignatureLabel(skin.signature)}`;
+  const effectName = skin.customEffect ? formatSignatureLabel(skin.customEffect) : formatSignatureLabel(skin.signature);
+  meta.textContent = `${skin.category} / ${rarity.label} / ${effectName}`;
   const effect = document.createElement("small");
   effect.textContent = skin.effect;
   label.append(name, meta, effect);
@@ -1413,6 +1621,14 @@ function getSkinMotion(signature, animation, rarity) {
   return signatureMotions[signature] || (rarity === "rare" ? "pulse" : "sparkle");
 }
 
+function getCustomSkinEffect(name, type, rarity, signature, effect, animation) {
+  if (rarity === "common") return null;
+  const text = `${name} ${type} ${effect} ${animation || ""}`.toLowerCase();
+  const matched = customSkinEffectRules.find(([pattern]) => pattern.test(text));
+  if (matched) return matched[1];
+  return fallbackCustomEffects[type]?.[signature] || fallbackCustomEffects.full?.[signature] || "light-sweep";
+}
+
 function getSkinProfile(name, type, rarity, signature) {
   const seed = hashString(`${name}|${type}|${rarity}|${signature}`);
   const rarityBoost = { common: 0.18, rare: 0.24, epic: 0.32, legendary: 0.42 }[rarity] || 0.2;
@@ -1426,6 +1642,7 @@ function getSkinProfile(name, type, rarity, signature) {
 }
 
 function formatSignatureLabel(signature) {
+  if (!signature) return "Classic";
   return signature
     .split("-")
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
